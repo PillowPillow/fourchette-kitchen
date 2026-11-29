@@ -10,9 +10,7 @@ Forkez ce dépôt, clonez votre fork à côté de `fourchette-api` et de `fourch
 
 ## Lancer
 
-Le plus simple : `npm run all` dans `fourchette-api` lance les trois applications.
-
-Seul : `npm run dev`, sur http://localhost:5173. L'API doit tourner sur http://localhost:3000 ; `VITE_API=http://localhost:3001 npm run dev` vise une API sur un autre port (PowerShell : `$env:VITE_API='http://localhost:3001'; npm run dev`).
+`npm run dev`, sur http://localhost:5173. L'API doit tourner sur http://localhost:3000 ; `VITE_API=http://localhost:3001 npm run dev` vise une API sur un autre port (PowerShell : `$env:VITE_API='http://localhost:3001'; npm run dev`).
 
 ## Vérifier son travail
 
