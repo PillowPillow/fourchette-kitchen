@@ -8,13 +8,14 @@ export function errorMessage(status: number, body: unknown): string {
   return `Erreur ${status}`
 }
 
-export async function call<T>(method: Method, url: string, body?: unknown): Promise<T> {
+export async function call<T>(method: Method, url: string, body?: unknown, timeoutMs = 8000): Promise<T> {
   let response: Response
   try {
     response = await fetch(url, {
       method,
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
     })
   } catch {
     throw new Error("L'API ne répond pas")
@@ -24,6 +25,7 @@ export async function call<T>(method: Method, url: string, body?: unknown): Prom
     // Le proxy de Vite répond 502 sans corps JSON quand l'API est arrêtée.
     throw new Error(content === null && response.status >= 500 ? "L'API ne répond pas" : errorMessage(response.status, content))
   }
+  if (content === null) throw new Error("L'API ne répond pas")
   return content as T
 }
 
