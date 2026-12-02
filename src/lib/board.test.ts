@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Ticket, TicketStatus } from '../contract.ts'
-import { COLUMNS, isCancelled, ticketsIn } from './board.ts'
+import { COLUMNS, hasShifted, isCancelled, ticketsIn } from './board.ts'
 
 const line = (cancelled: boolean) => ({ id: 1, dish: 'Soupe', quantity: 1, note: null, cancelled })
 const ticket = (number: number, status: TicketStatus, cancelled: boolean[] = [false]): Ticket => ({
@@ -17,4 +17,11 @@ test('ticketsIn keeps the order of the API', () => {
 test('a ticket is cancelled when every line is', () => {
   assert.equal(isCancelled(ticket(1, 'todo', [true, true])), true)
   assert.equal(isCancelled(ticket(1, 'todo', [true, false])), false)
+})
+
+test('the board shifts when a shown ticket leaves its column, not when one arrives', () => {
+  const before = [ticket(3, 'todo'), ticket(4, 'todo')]
+  assert.equal(hasShifted(before, [ticket(3, 'in-progress'), ticket(4, 'todo')]), true)
+  assert.equal(hasShifted(before, [ticket(4, 'todo')]), true)
+  assert.equal(hasShifted(before, [ticket(3, 'todo'), ticket(4, 'todo'), ticket(5, 'todo')]), false)
 })

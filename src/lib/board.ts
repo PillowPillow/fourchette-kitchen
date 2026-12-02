@@ -13,3 +13,7 @@ export function ticketsIn(tickets: Ticket[], status: TicketStatus): Ticket[] {
 export function isCancelled(ticket: Ticket): boolean {
   return ticket.lines.every((line) => line.cancelled)
 }
+
+export function hasShifted(before: Ticket[], after: Ticket[]): boolean {
+  return before.some((shown) => !after.some((ticket) => ticket.id === shown.id && ticket.status === shown.status))
+}

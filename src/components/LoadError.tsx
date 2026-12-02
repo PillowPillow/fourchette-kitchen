@@ -1,3 +1,4 @@
+import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 
 type Props = {
@@ -7,8 +8,10 @@ type Props = {
 
 export function LoadError({ message, onRetry }: Props) {
   return (
-    <div role="status" className="flex flex-col items-start gap-3">
-      <p>{message}</p>
+    <div className="flex flex-col items-start gap-3">
+      <Alert variant="destructive" role="alert">
+        <AlertTitle className="text-xl font-bold">{message}</AlertTitle>
+      </Alert>
       <Button variant="outline" onClick={onRetry}>
         Réessayer
       </Button>
